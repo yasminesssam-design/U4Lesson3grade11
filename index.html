@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohtarf | Lesson 4-3 Methods for Evaluating Websites | طرق تقييم المواقع الإلكترونية</title>
+<style>
+:root{--navy:#0f2a4a;--teal:#00a6a6;--amber:#ffb703;--coral:#ef476f;--green:#1b9e4b;--paper:#f4faff;--ink:#14213d}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7;color:var(--ink);background:linear-gradient(120deg,#e8f6ff,#fff5e0,#e6fbf5,#e8f6ff);background-size:300% 300%;animation:bgm 18s ease infinite;min-height:100vh}
+@keyframes bgm{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.float{position:fixed;font-size:34px;opacity:.13;pointer-events:none;animation:fl 14s linear infinite;z-index:0}
+@keyframes fl{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;background:var(--navy);color:#fff;box-shadow:0 3px 12px #0004}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.logo i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--coral));color:var(--navy);font-style:normal;font-size:26px}
+.logo small{display:block;font-size:13px;font-weight:400;opacity:.8;line-height:1.1}
+#who{font-size:18px;background:#ffffff22;padding:4px 14px;border-radius:20px}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:18px 14px 70px}
+h1{font-size:32px;margin:.3em 0;color:var(--navy);text-align:center;line-height:1.35}
+h2{font-size:28px;color:var(--navy);margin:.6em 0 .3em}
+h3{font-size:22px;margin:.2em 0 .4em}
+.en{direction:ltr;text-align:left}
+.ar{direction:rtl;text-align:right;color:#0a5c3a;margin:2px 0 12px;padding-right:12px;border-right:5px solid var(--teal);font-size:21px}
+.card,.box{background:#fff;border-radius:20px;padding:16px 18px;margin:14px 0;box-shadow:0 6px 18px #0f2a4a22}
+.box.kf{border-left:8px solid var(--green);background:#eefbf2}
+.box.kt{border-left:8px solid var(--coral);background:#fff1f4}
+.box.pt{border-left:8px solid var(--teal);background:#e6fafa}
+.box.ex{border-left:8px solid var(--amber);background:#fff8e1}
+.box.gq{border-left:8px solid var(--navy);background:#eaf0fb}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;background:#fff}
+th,td{border:2px solid #b9cde6;padding:8px 10px;vertical-align:top}
+th{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.btn{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:18px;padding:14px 20px;color:#fff;background:linear-gradient(135deg,var(--teal),#0b7285);box-shadow:0 5px 0 #07505e;transition:.1s;text-align:center;width:100%}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #07505e}
+.btn.o{background:linear-gradient(135deg,#ff9f1c,#f77f00);box-shadow:0 5px 0 #b35c00}
+.btn.p{background:linear-gradient(135deg,#7b2cbf,#5a189a);box-shadow:0 5px 0 #3c096c}
+.btn.r{background:linear-gradient(135deg,#ef476f,#c9184a);box-shadow:0 5px 0 #8a0f31}
+.btn.g{background:linear-gradient(135deg,#2dc653,#1b9e4b);box-shadow:0 5px 0 #0f6b30}
+.btn.n{background:linear-gradient(135deg,#3a86ff,#1d4ed8);box-shadow:0 5px 0 #11319a}
+.btn.sm{width:auto;padding:8px 16px;font-size:18px}
+.btn[disabled]{opacity:.5}
+.btn small{display:block;font-weight:400;font-size:17px}
+input[type=text],textarea{font:inherit;width:100%;padding:14px;border-radius:14px;border:3px solid #9bb7d6}
+textarea{min-height:110px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.prog{font-weight:800;background:var(--amber);padding:2px 14px;border-radius:14px}
+.bar{height:12px;background:#d5e3f3;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green));transition:.4s}
+.qq{font-size:24px;font-weight:700}
+.qq.ar{font-weight:700;font-size:23px}
+.hint{background:#fff3cd;border-radius:10px;padding:6px 12px;margin-top:6px;font-size:18px}
+.opt{display:block;width:100%;margin:10px 0;padding:14px 16px;border-radius:16px;border:3px solid #9bb7d6;background:#fff;font:inherit;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--teal);background:#f0fdff}
+.opt b{display:inline-block;min-width:44px;margin-inline-end:8px;color:var(--teal)}
+.opt .en{font-size:21px;font-weight:600}
+.opt .ar{font-size:21px;margin:0;border:0;padding:0;color:#0a5c3a}
+.opt.on{border-color:var(--amber);background:#fff8e1}
+.opt.ok{border-color:var(--green);background:#d7f7e1;animation:pop .4s}
+.opt.no{border-color:var(--coral);background:#ffe0e7;animation:shake .4s}
+.opt.miss{border-color:var(--green);background:#eafff0;border-style:dashed}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.fb{font-size:26px;font-weight:800;text-align:center;padding:12px;border-radius:16px;margin:12px 0}
+.fb.ok{background:#d7f7e1;color:#0f6b30}.fb.no{background:#ffe0e7;color:#9d1239}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:50;animation:fo .6s forwards}
+@keyframes fo{from{opacity:.35}to{opacity:0}}
+.conf{position:fixed;top:-40px;font-size:30px;pointer-events:none;z-index:60;animation:cf 2.2s ease-in forwards}
+@keyframes cf{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
+.big{font-size:70px;text-align:center}
+.score{font-size:46px;font-weight:900;text-align:center;color:var(--navy)}
+details{background:#fff;border-radius:16px;padding:10px 16px;margin:12px 0;box-shadow:0 4px 14px #0f2a4a22}
+summary{cursor:pointer;font-weight:700;font-size:21px}
+.src{font-size:16px;color:#556;background:#eef;border-radius:8px;padding:2px 10px;display:inline-block}
+ul{margin:4px 0 4px 0;padding-left:26px}
+.ar ul{padding-left:0;padding-right:26px}
+@media(max-width:600px){body{font-size:19px}h1{font-size:26px}.qq{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><i>م</i><div>Mohtarf<small>منصة محترف</small></div></div>
+ <span id="who"></span>
+</header>
+<main id="app"></main>
+<script>
+/* ---------- helpers ---------- */
+const app=document.getElementById('app');
+let NAME='';
+const sp=s=>s.split('|');
+const B=(e,a)=>`<div class="en">${e}</div><div class="ar" dir="rtl">${a}</div>`;
+const P=s=>{const[x,y]=sp(s);return B(x,y)};
+const cell=(s,h)=>{const[x,y]=sp(s);return `<${h?'th':'td'}><div class="en">${x}</div><div class="ar" dir="rtl">${y}</div></${h?'th':'td'}>`};
+const TBL=(h,rows)=>`<div class="scroll"><table><tr>${h.map(c=>cell(c,1)).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>cell(c)).join('')}</tr>`).join('')}</table></div>`;
+const BOX=(c,t,body)=>`<div class="box ${c}"><h3>${t}</h3>${body}</div>`;
+for(let i=0;i<8;i++){const f=document.createElement('div');f.className='float';f.textContent=['📊','🖥️','🔍','📈','🧭','💡','🌐','✅'][i];f.style.left=(i*13+3)+'%';f.style.animationDelay=(-i*2)+'s';document.body.appendChild(f)}
+function go(h){app.innerHTML=h;window.scrollTo(0,0)}
+
+/* ---------- sound & effects ---------- */
+let ac;
+function beep(f,t,d,ty='sine',v=.2){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+d);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d)}catch(e){}}
+const sGood=()=>[523,659,784,1047].forEach((f,i)=>beep(f,i*.1,.25));
+const sBad=()=>{beep(220,0,.3,'sawtooth',.15);beep(150,.25,.45,'sawtooth',.15)};
+function flash(c){const d=document.createElement('div');d.className='flash';d.style.background=c;document.body.appendChild(d);setTimeout(()=>d.remove(),700)}
+function confetti(set,n){for(let i=0;i<n;i++){const s=document.createElement('div');s.className='conf';s.textContent=set[i%set.length];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3000)}}
+const fxGood=()=>{sGood();flash('#2dc653');confetti(['🎉','⭐','😀','✨','👏'],22)};
+const fxBad=()=>{sBad();flash('#ef476f');confetti(['😢','❌'],7)};
+
+/* ---------- question bank (all from the two files) ---------- */
+const mk=(t,q,o,a,s)=>({t,q:sp(q),o:o.map(sp),a:Array.isArray(a)?a:[a],s});
+const MC=(q,o,a,s='A')=>mk('mc',q,o,a,s);
+const TF=(q,a,s='A')=>mk('mc',q,['True|صح','False|خطأ'],a?0:1,s);
+const MS=(q,o,a,s='B')=>mk('ms',q,o,a,s);
+const PM=(q,pool,a,s='A')=>{const n=pool.length,d=[(a+1)%n,(a+4)%n,(a+7)%n],p=a%4;d.splice(p,0,a);return mk('mc',q,d.map(i=>pool[i]),p,s)};
+const DEF=['Qualitative evaluation|التقييم النوعي','Quantitative evaluation|التقييم الكمي','Web analytics|تحليلات الويب','PV (Page Views)|PV (مشاهدات الصفحة)','Bounce rate|معدل الارتداد','CVR (Conversion rate)|CVR (معدل التحويل)','A/B testing|اختبار A/B','Heuristic evaluation|التقييم الإرشادي','Consistency|الاتساق','Visibility of system status|وضوح حالة النظام','Error prevention|منع الأخطاء','Usability testing|اختبار قابلية الاستخدام','Interviews|المقابلات'];
+const FP=['Bounce|الارتداد','Conversion|التحويل','goal|هدف','experts|الخبراء','status|حالة','Web analytics|تحليلات الويب','A/B|A/B','Page Views|مشاهدات الصفحة','viewed|مشاهدة','visitors|الزائرين'];
+const WBK=['Usability|قابلية','Interviews|المقابلات','Qualitative|النوعي','Quantitative|الكمي','Why|لماذا','Numerical|العددية'];
+const CLS=['Qualitative evaluation|التقييم النوعي','Quantitative evaluation|التقييم الكمي'];
+const IND=['PV (Page View)|PV (مشاهدات الصفحة)','Bounce rate|معدل الارتداد','Conversion rate|معدل التحويل'];
+const D=(q,i,s='A')=>{const[e,a]=sp(q);return PM('Name the term: '+e+'|اذكر المصطلح: '+a,DEF,i,s)};
+const D2=(q,i)=>D(q,i,'B');
+const Fi=(q,i)=>PM(q,FP,i);
+
+const mc=[
+MC('What is meant by qualitative evaluation of websites?|ما المقصود بالتقييم النوعي للمواقع الإلكترونية؟',['Measuring the number of visits|قياس عدد الزيارات','Understanding the user experience|فهم تجربة المستخدم','Calculating the conversion rate|حساب معدل التحويل','Calculating page views|حساب مشاهدات الصفحات'],1),
+MC('What does quantitative evaluation focus on?|ما الذي يهتم به التقييم الكمي؟',['Users’ opinions|آراء المستخدمين','Color design|تصميم الألوان','Numbers and data|الأرقام والبيانات','Experts’ interviews|مقابلات الخبراء'],2),
+MC('Which of the following is a qualitative evaluation method?|أي مما يلي يُعد من طرق التقييم النوعي؟',['Web analytics|تحليلات الويب','A/B testing|اختبار A/B','Usability testing|اختبار قابلية الاستخدام','Conversion rate|معدل التحويل'],2),
+MC('What do web analytics measure?|ما الذي تقيسه تحليلات الويب؟',['Website usage|استخدام الموقع','Designers’ opinions|آراء المصممين','User skills|مهارات المستخدم','Device quality|جودة الأجهزة'],0),
+MC('What is meant by PV?|ما المقصود بـ PV؟',['Conversion rate|معدل التحويل','Page views|مشاهدات الصفحة','Bounce rate|معدل الارتداد','Loading time|وقت التحميل'],1),
+MC('What does the PV indicator measure?|ماذا يقيس مؤشر PV؟',['Number of unique people|عدد الأشخاص الفريدين','Total number of times a page is viewed|إجمالي مرات مشاهدة الصفحة','Number of purchases|عدد عمليات الشراء','Number of errors|عدد الأخطاء'],1),
+MC('What can the bounce rate help to notice?|ماذا يمكن أن يساعد معدل الارتداد على ملاحظته؟',['Weak interaction|ضعف التفاعل','Number of employees|عدد الموظفين','Device type|نوع الجهاز','Internet speed|سرعة الإنترنت'],0),
+MC('Why can’t the bounce rate explain the reason by itself?|لماذا لا يفسر معدل الارتداد السبب وحده؟',['Because it does not depend on data|لأنه لا يعتمد على البيانات','Because it is only for new users|لأنه خاص بالمستخدمين الجدد','Because it measures sales only|لأنه يقيس المبيعات فقط','Because its calculation method differs by tool|لأن طريقة حسابه تختلف حسب الأداة'],3),
+MC('What is meant by CVR?|ما المقصود بـ CVR؟',['Conversion rate|معدل التحويل','Page views|مشاهدات الصفحة','Bounce rate|معدل الارتداد','Browsing time|وقت التصفح'],0),
+MC('What does CVR help to measure?|ماذا يساعد معدل التحويل CVR على قياسه؟',['Achieving a specific goal|تحقيق هدف محدد','Number of site pages|عدد صفحات الموقع','Interface design|تصميم الواجهة','Server speed|سرعة الخادم'],0),
+MC('Who carries out heuristic evaluation?|من الذي يجري التقييم الإرشادي؟',['Users|المستخدمون','New visitors|الزوار الجدد','Experts|الخبراء','Store owners|أصحاب المتاجر'],2),
+MC('What is heuristic evaluation based on?|إلى ماذا يستند التقييم الإرشادي؟',['Numbers only|الأرقام فقط','Practical rules of thumb|مبادئ إرشادية عملية','Users’ opinions|آراء المستخدمين','Number of visits|عدد الزيارات'],1),
+MC('Which of the following is a heuristic rule?|أي مما يلي يُعد قاعدة إرشادية؟',['Consistency|الاتساق','Conversion|التحويل','Viewing|المشاهدة','Visit|الزيارة'],0),
+MC('What does visibility of system status mean?|ماذا يعني وضوح حالة النظام؟',['Increasing the number of pages|زيادة عدد الصفحات','Increasing browsing time|زيادة مدة التصفح','Reducing the number of users|تقليل عدد المستخدمين','The user knows what is happening now|معرفة المستخدم بما يحدث الآن'],3),
+MC('Why is combining quantitative and qualitative evidence preferred?|لماذا يُفضل الجمع بين الأدلة الكمية والنوعية؟',['To reduce the number of users|لتقليل عدد المستخدمين','To know the numbers only|لمعرفة الأرقام فقط','To understand what is happening and its possible reasons|لفهم ما يحدث وأسبابه المحتملة','To dispense with expert review|للاستغناء عن مراجعة الخبراء'],2)];
+
+const tf=[
+TF('Qualitative evaluation focuses on understanding the user experience and the possible causes of problems.|التقييم النوعي يهتم بفهم تجربة المستخدم والأسباب المحتملة للمشكلات.',1),
+TF('Quantitative evaluation depends on numerical data and defined metrics.|التقييم الكمي يعتمد على البيانات العددية والمقاييس المحددة.',1),
+TF('Qualitative evaluation depends mainly on numbers and statistics.|التقييم النوعي يعتمد أساسًا على الأرقام والإحصاءات.',0),
+TF('Qualitative and quantitative evaluation can be used in many fields and applications, not only websites.|يمكن استخدام التقييم النوعي والكمي في مجالات وتطبيقات كثيرة، وليس المواقع الإلكترونية فقط.',1),
+TF('Usability testing is one of the qualitative evaluation techniques.|اختبار قابلية الاستخدام من تقنيات التقييم النوعي.',1),
+TF('Interviews help understand users’ opinions and needs.|المقابلات تساعد على فهم آراء واحتياجات المستخدمين.',1),
+TF('Web analytics is one of the qualitative evaluation tools.|تحليلات الويب من أدوات التقييم النوعي.',0),
+TF('A/B testing compares two options to find out which is better at achieving the goal.|اختبار A/B يقارن بين خيارين لمعرفة أيهما أفضل في تحقيق الهدف.',1),
+TF('Web analytics collects, measures and analyzes website usage data.|تحليلات الويب تهتم بجمع وقياس وتحليل بيانات استخدام الموقع.',1),
+TF('PV represents the number of unique people who visited the site.|PV يمثل عدد الأشخاص الفريدين الذين زاروا الموقع.',0),
+TF('One visitor can view the same page several times, and these views are counted in PV.|يمكن لزائر واحد أن يشاهد الصفحة عدة مرات، وتُحسب هذه المشاهدات ضمن PV.',1),
+TF('The bounce rate has one fixed calculation method in all analytics tools.|معدل الارتداد له طريقة حساب ثابتة واحدة في جميع أدوات التحليلات.',0),
+TF('The bounce rate may help, with other indicators, to notice weak visitor interaction.|معدل الارتداد قد يساعد مع مؤشرات أخرى على ملاحظة ضعف تفاعل الزوار.',1),
+TF('The bounce rate alone certainly explains the cause of weak interaction.|معدل الارتداد يفسر سبب ضعف التفاعل وحده بشكل مؤكد.',0),
+TF('CVR is the conversion rate, which helps measure achieving a specific goal.|CVR هو معدل التحويل الذي يساعد على قياس تحقيق هدف محدد.',1),
+TF('Registering, buying or subscribing to a service can be a goal measured by the conversion rate.|يمكن أن يكون التسجيل أو الشراء أو الاشتراك في خدمة هدفًا يقاس بمعدل التحويل.',1),
+TF('Heuristic evaluation is a review of the user interface carried out by experts.|التقييم الإرشادي هو مراجعة لواجهة المستخدم يجريها خبراء.',1),
+TF('Heuristic evaluation depends mainly on numbers and statistics.|التقييم الإرشادي يعتمد أساسًا على الأرقام والإحصاءات.',0),
+TF('Consistency, error prevention and visibility of system status are heuristic rules used in evaluating a site.|الاتساق ومنع الأخطاء ووضوح حالة النظام من القواعد الإرشادية المستخدمة في تقييم الموقع.',1),
+TF('Combining quantitative and qualitative evidence may give a clearer picture of site performance and user experience.|الجمع بين الأدلة الكمية والنوعية قد يعطي صورة أوضح عن أداء الموقع وتجربة المستخدم.',1)];
+
+const WB=(q,a)=>mk('mc',q,WBK,a,'A');
+const wb=[
+WB('Word bank. Website evaluation methods are divided into ........ evaluation (first blank) …|تنقسم طرق تقييم المواقع الإلكترونية إلى التقييم ........ (الفراغ الأول) …',2),
+WB('… and ........ evaluation (second blank).|… والتقييم ........ (الفراغ الثاني).',3),
+WB('Qualitative evaluation is concerned with understanding ........ the problem occurs and how the user experience was.|يهتم التقييم النوعي بفهم ........ تحدث المشكلة وكيف كانت تجربة المستخدم.',4),
+WB('Quantitative evaluation measures behavior and results using ........ data.|يهتم التقييم الكمي بقياس السلوك والنتائج باستخدام البيانات ........ .',5),
+WB('One qualitative technique is ........ testing (testing of use).|من تقنيات التقييم النوعي اختبار ........ الاستخدام.',0),
+WB('........ help understand the opinions and needs of users directly.|تساعد ........ على فهم آراء واحتياجات المستخدمين المباشرة.',1)];
+
+const df=[
+D('An evaluation method that uses observation, interviews and descriptive evidence to understand the user experience and possible causes.|أسلوب تقييم يستخدم الملاحظة والمقابلات والأدلة الوصفية لفهم تجربة المستخدم والأسباب المحتملة.',0),
+D('An evaluation method that uses numerical data and defined metrics to measure behavior and results.|أسلوب تقييم يستخدم البيانات العددية والمقاييس المحددة لقياس السلوك والنتائج.',1),
+D('Collecting, measuring and analyzing website usage data to understand reach, interaction and results.|جمع وقياس وتحليل بيانات استخدام الموقع لفهم الوصول والتفاعل والنتائج.',2),
+D('The total number of times a specific page is viewed; it may include repeated views.|إجمالي عدد مرات مشاهدة صفحة معينة، وقد يشمل المشاهدات المتكررة.',3),
+D('An indicator that helps notice weak visitor interaction; its calculation method differs between analytics tools.|مؤشر يساعد على ملاحظة مدى ضعف تفاعل الزوار مع الموقع، وتختلف طريقة حسابه بين أدوات التحليلات.',4),
+D('The percentage of users or sessions that achieved a targeted action, such as registering or buying.|نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفًا، مثل التسجيل أو الشراء.',5),
+D('Comparing two options of the same thing to find out which is better at achieving the goal.|مقارنة خيارين من الشيء نفسه لمعرفة أيهما أفضل في تحقيق الهدف.',6),
+D('A review of the user interface by experts to discover usability problems based on practical rules of thumb.|مراجعة يجريها خبراء لواجهة المستخدم لاكتشاف مشكلات قابلية الاستخدام استنادًا إلى مبادئ إرشادية عملية.',7),
+D('A heuristic rule meaning the design and way of working are similar and unified across all parts of the site.|قاعدة إرشادية تعني أن يكون التصميم وطريقة العمل متشابهين وموحدين في جميع أجزاء الموقع.',8),
+D('A heuristic rule meaning the site clearly tells the user what is happening now, e.g. a loading indicator or error messages.|قاعدة إرشادية تعني أن يخبر الموقع المستخدم بوضوح بما يحدث الآن، مثل ظهور مؤشر التحميل أو رسائل الأخطاء.',9)];
+
+const fl=[
+Fi('The calculation method of the ........ rate differs between analytics tools.|تختلف طريقة حساب معدل ........ بين أدوات التحليلات المختلفة.',0),
+Fi('CVR stands for ........ rate.|يرمز CVR إلى معدل ........ .',1),
+Fi('CVR helps measure achieving a specific ........, such as registering or buying.|يساعد CVR على قياس تحقيق ........ محدد، مثل التسجيل أو الشراء.',2),
+Fi('Heuristic evaluation is a review of the user interface carried out by ........ .|التقييم الإرشادي هو مراجعة يجريها ........ لواجهة المستخدم.',3),
+Fi('Heuristic rules used when examining a site: consistency, error prevention and visibility of system ........ .|من القواعد الإرشادية المستخدمة عند فحص الموقع: الاتساق، منع الأخطاء، ووضوح ........ النظام.',4),
+Fi('........ is one of the quantitative evaluation tools for websites.|تُعد ........ إحدى أدوات التقييم الكمي للمواقع الإلكترونية.',5),
+Fi('........ testing compares two options to find out which is better at achieving the goal.|اختبار ........ يقارن بين خيارين لمعرفة أيهما أفضل في تحقيق الهدف.',6),
+Fi('PV stands for ........ .|يرمز PV إلى ........ .',7),
+Fi('The PV indicator measures the total number of times a specific page is ........ .|يقيس مؤشر PV إجمالي عدد مرات ........ صفحة معينة.',8),
+Fi('The number of page views (PV) is not equal to the number of ........ .|لا يساوي عدد مشاهدات الصفحة PV عدد الأشخاص ........ .',9)];
+
+const P5=['Qualitative|نوعيًا','Quantitative|كميًا','PV|PV','Bounce rate|معدل الارتداد','CVR|CVR'];
+const heur=MC('Choose the option that best describes heuristic evaluation.|اختر الخيار الذي يصف التقييم الإرشادي بأفضل شكل.',['A method in which users explore the site and usability is observed|طريقة يستكشف فيها المستخدمون الموقع وتُراقب قابلية الاستخدام','A method in which numerical data is tallied and site usage is analyzed|طريقة يتم فيها إحصاء بيانات عددية وتحليل استخدام الموقع','A method in which experts identify UI problems based on rules of thumb|طريقة يحدد فيها الخبراء مشكلات واجهة المستخدم استنادًا إلى قواعد عملية','A method in which two patterns are prepared and compared with data to see which is more effective|طريقة يتم فيها إعداد نمطين ومقارنتهما بالبيانات لمعرفة أيهما أكثر فعالية'],2,'B');
+const tb=[
+mk('mc','Match the question to the method: “How many?”|طابق السؤال بالطريقة: «كم؟»',CLS,1,'B'),
+mk('mc','Match the question to the method: “Why?”|طابق السؤال بالطريقة: «لماذا؟»',CLS,0,'B'),
+D2('The method that evaluates qualitatively by observing users’ opinions and behavior.|الطريقة التي تُقيَّم نوعيًا من خلال مراقبة آراء المستخدمين وسلوكهم.',0),
+D2('The method that evaluates quantitatively using numerical data.|الطريقة التي تُقيَّم كميًا باستخدام بيانات عددية.',1),
+D2('The two-letter abbreviation for the indicator showing the number of times a page has been viewed.|الاختصار المكوّن من حرفين للمؤشر الذي يُظهر عدد مرات مشاهدة صفحة ما.',3),
+D2('The method in which experts identify UI problems based on rules of thumb.|الطريقة التي يحدد فيها الخبراء مشكلات واجهة المستخدم استنادًا إلى قواعد عملية.',7),
+MS('Choose ALL terms that are part of the quantitative evaluation methods.|اختر جميع المصطلحات التي تُعد جزءًا من طرق التقييم الكمي.',['Usability testing|اختبار قابلية الاستخدام','Web analytics|تحليلات الويب','Interviews|المقابلات','A/B testing|اختبار A/B'],[1,3]),
+MC('Choose the option that best describes the conversion rate.|اختر الخيار الذي يصف معدل التحويل بأفضل شكل.',['The proportion of times a page has been viewed|نسبة مرات مشاهدة صفحة ما','The proportion of visits that ended after viewing only the first page|نسبة المستخدمين الذين غادروا الموقع بعد مشاهدة الصفحة الأولى فقط','The proportion of visits that achieved a target action (product purchase, member registration, etc.)|نسبة المستخدمين الذين حققوا إجراءً مستهدفًا (شراء منتج، تسجيل عضوية، إلخ)','The proportion of viewed pages relative to the total number of pages on the site|نسبة الصفحات المشاهدة إلى إجمالي عدد صفحات الموقع'],2,'B'),
+mk('mc','Is this a qualitative or quantitative method? (a) Have users actually explore the website and observe its usability.|هل هذه طريقة نوعية أم كمية؟ (أ) جعل المستخدمين يستكشفون الموقع فعليًا ومراقبة قابلية استخدامه.',CLS,0,'B'),
+mk('mc','Is this a qualitative or quantitative method? (b) Tally the access counts and page views of the website.|هل هذه طريقة نوعية أم كمية؟ (ب) إحصاء عدد مرات الوصول ومشاهدات الصفحة للموقع الإلكتروني.',CLS,1,'B'),
+mk('mc','Is this a qualitative or quantitative method? (c) Interview users to hear their impressions and improvement requests.|هل هذه طريقة نوعية أم كمية؟ (ج) إجراء مقابلات مع المستخدمين للاستماع إلى انطباعاتهم وطلبات التحسين.',CLS,0,'B'),
+mk('mc','Read the passage and fill blank (a): “Methods for evaluating a website include ( a ) evaluation, which observes user voices and behavior…”|اقرأ الفقرة واملأ الفراغ (1): «تشمل طرق تقييم الموقع تقييمًا ( 1 ) يساعد على فهم تجربة المستخدم من خلال الملاحظة والمقابلات…»',P5,0,'B'),
+mk('mc','Fill blank (b): “… and ( b ) evaluation, which measures behavior and results using numbers.”|املأ الفراغ (2): «… وتقييمًا ( 2 ) يقيس السلوك والنتائج بالأرقام.»',P5,1,'B'),
+mk('mc','Fill blank (c): “Typical indicators are ( c ), which shows the total number of times a page has been viewed…”|املأ الفراغ (3): «ومن المقاييس الشائعة ( 3 ) لإجمالي مرات مشاهدة الصفحة…»',P5,2,'B'),
+mk('mc','Fill blank (d): “… ( d ), the proportion of visits that ended after only the first page; its definition differs by analytics tool…”|املأ الفراغ (4): «… و( 4 ) الذي يختلف تعريفه بحسب أداة التحليلات ويستخدم لمتابعة التفاعل…»',P5,3,'B'),
+mk('mc','Fill blank (e): “… and ( e ), the proportion of visits that achieved a target action.”|املأ الفراغ (5): «… و( 5 ) لنسبة المستخدمين أو الجلسات التي حققت هدفًا محددًا وفق طريقة الحساب.»',P5,4,'B'),
+heur,
+TF('Worked example (A): Qualitative evaluation is a method that uses numerical data to evaluate quantitatively.|مثال محلول (أ): التقييم النوعي طريقة تستخدم بيانات عددية للتقييم كميًا.',0,'B'),
+TF('Worked example (B): PV (Page View) is an indicator showing the number of times a page has been viewed.|مثال محلول (ب): PV (مشاهدات الصفحة) مؤشر يوضح عدد مرات مشاهدة صفحة ما.',1,'B'),
+TF('Worked example (C): The bounce rate is an indicator showing the proportion of visits that achieved a target action.|مثال محلول (ج): معدل الارتداد مؤشر يوضح نسبة المستخدمين الذين حققوا إجراءً مستهدفًا.',0,'B'),
+TF('Worked example (D): Heuristic evaluation is a method in which experts identify UI problems based on rules of thumb.|مثال محلول (د): التقييم الإرشادي طريقة يحدد فيها الخبراء مشكلات واجهة المستخدم استنادًا إلى قواعد عملية.',1,'B'),
+mk('mc','Match with the most appropriate indicator: (a) The number of times a page has been viewed.|طابق بالمؤشر الأنسب: (1) عدد مرات مشاهدة صفحة ما.',IND,0,'B'),
+mk('mc','Match with the most appropriate indicator: (b) The proportion of visits that ended after viewing only the first page.|طابق بالمؤشر الأنسب: (2) نسبة المستخدمين الذين غادروا الموقع بعد مشاهدة الصفحة الأولى فقط.',IND,1,'B'),
+mk('mc','Match with the most appropriate indicator: (c) The proportion of visits that achieved a target action.|طابق بالمؤشر الأنسب: (3) نسبة المستخدمين الذين حققوا إجراءً مستهدفًا.',IND,2,'B')];
+
+const ALL=[...mc,...tf,...wb,...df,...fl,...tb];
+const PARTS={
+1:{t:'Part 1: Qualitative & Quantitative Evaluation|الجزء ١: التقييم النوعي والكمي',q:[mc[0],mc[1],mc[2],tf[0],tf[1],tf[2],tf[4],tf[5],tf[6],tf[7]]},
+2:{t:'Part 2: Major Indicators in Web Analytics|الجزء ٢: المؤشرات الرئيسية في تحليلات الويب',q:[mc[3],mc[4],mc[5],mc[6],mc[7],mc[8],mc[9],tf[8],tf[9],tf[10]]},
+3:{t:'Part 3: Heuristic Evaluation & Combining Methods|الجزء ٣: التقييم الإرشادي والجمع بين الطرق',q:[mc[10],mc[11],mc[12],mc[13],mc[14],tf[16],tf[17],tf[18],tf[19],heur]}};
+
+/* ---------- essays ---------- */
+const ES=[
+{q:'Explain why a website team should use both qualitative and quantitative evaluation rather than only one. [6 marks] Refer to: what numbers show and what users’ voices show. (Exam-style question)|اشرح لماذا ينبغي لفريق موقع إلكتروني استخدام كل من التقييم النوعي والكمي بدلًا من استخدام أحدهما فقط. في إجابتك راجع: ما تُظهره الأرقام وما تُظهره آراء المستخدمين. (سؤال على نمط الامتحان)',
+ a:'Quantitative evaluation (web analytics: total views, bounce rate, conversion rate – each with its definition and calculation method) uses numbers to show HOW MUCH is happening: it measures behavior and results. But a numerical indicator cannot explain the cause by itself. Qualitative evaluation (usability testing and interviews) shows WHY: it helps understand the user experience and the possible causes, and experts also review the interface against heuristic rules. Qualitative observation does not necessarily represent all users, so one study may combine both kinds of evidence. Together – the “how much” and the “why” – they give the clearest, most accurate picture of the site’s performance and user experience and the best path to improvement.|يركز التقييم الكمي (تحليلات الويب: إجمالي المشاهدات ومعدل الارتداد ومعدل التحويل، مع تعريف كل مقياس وطريقة حسابه) على قياس السلوك والنتائج بالأرقام، فيُظهر «كم» يحدث. لكن المؤشر الكمي لا يفسر السبب وحده. أما التقييم النوعي (اختبار قابلية الاستخدام والمقابلات) فيُظهر «لماذا»: إذ يساعد على فهم تجربة المستخدم والأسباب المحتملة، كما يراجع الخبراء الواجهة وفق قواعد إرشادية. والملاحظة النوعية لا تمثل جميع المستخدمين بالضرورة، لذلك قد تجمع الدراسة الواحدة بين الأدلة النوعية والكمية. والجمع بين «كم» و«لماذا» يعطي صورة أوضح وأدق عن أداء الموقع وتجربة المستخدم وأفضل طريق للتحسين.'},
+{q:'In a New Context: A school’s new website gets many visits, but most people leave after the first page. Name one quantitative indicator that reveals this problem, one qualitative method to find its cause, and one likely fix.|في سياق جديد: موقع جديد لمدرسة يحصل على زيارات كثيرة لكن معظم الزوار يغادرونه بعد الصفحة الأولى. اذكر مقياسًا كميًا يكشف المشكلة، وطريقة نوعية لفهم سببها، وحلًا محتملًا.',
+ a:'Quantitative indicator: the bounce rate – the proportion of visits that end after viewing only the first page (it shows whether the page content matched users’ expectations and prompted further actions). Qualitative method: usability testing (watch users try the site) or interviews (ask what confused them). Likely fix: make the first page match what visitors expect and clearly prompt the next action, then test the change. (The book asks for a possible fix that needs testing; this fix follows from the bounce-rate description.)|المقياس الكمي: معدل الارتداد، وهو نسبة الزوار الذين يغادرون بعد مشاهدة الصفحة الأولى فقط (ويبين هل طابق المحتوى توقعات المستخدم وهل شجع على خطوات أخرى). الطريقة النوعية: اختبار قابلية الاستخدام (مراقبة المستخدمين وهم يجربون الموقع) أو المقابلات (سؤالهم عما أربكهم). الحل المحتمل: جعل الصفحة الأولى مطابقة لما يتوقعه الزائر مع إبراز الخطوة التالية بوضوح، ثم اختبار هذا التغيير. (الكتاب يطلب حلًا محتملًا يحتاج إلى اختبار، وهذا الحل مستنتج من وصف معدل الارتداد.)'},
+{q:'Reflect: If you could see only one metric for a site you use, would you choose PV, bounce rate, or CVR — and why?|تأمل: إذا كان بإمكانك رؤية مؤشر واحد فقط لموقع تستخدمه، فهل تختار PV أم معدل الارتداد أم CVR – ولماذا؟',
+ a:'Sample answer (the book leaves this open): CVR, because it measures whether the site achieves its goal (registration, purchase) and how much it contributes to results. It must be read with its denominator and calculation method, and it does not explain why people do not act. PV only shows exposure (repeated views by one visitor are counted), and the bounce rate is calculated differently by different tools and cannot explain the cause alone.|إجابة مقترحة (الكتاب يترك الإجابة مفتوحة): أختار CVR لأنه يقيس هل حقق الموقع هدفه (تسجيل، شراء) ومدى إسهامه في النتائج. ويجب قراءته مع تحديد المقام وطريقة الحساب، وهو لا يفسر سبب عدم قيام الزوار بالإجراء. أما PV فيُظهر الانتشار فقط (وتُحسب المشاهدات المتكررة لزائر واحد)، ومعدل الارتداد تختلف طريقة حسابه حسب الأداة ولا يفسر السبب وحده.'},
+{q:'Challenge: A page has a high bounce rate. Design a short qualitative test that would reveal the cause, and say what you would change first.|تحدَّ: صفحة ما لديها معدل ارتداد مرتفع. صمّم اختبارًا نوعيًا قصيرًا يكشف السبب، وحدّد ما الذي ستغيّره أولًا.',
+ a:'Sample answer (the book leaves this open): Run a short usability test – ask a few users to open the page and try its main task while an observer watches where they hesitate or leave – then interview them: “What did you expect to find? What was unclear?” Change first what most users found unclear or not matching their expectations (for example unclear content or no obvious next action), then check the bounce rate again.|إجابة مقترحة (الكتاب يترك الإجابة مفتوحة): إجراء اختبار قابلية استخدام قصير: نطلب من عدد من المستخدمين فتح الصفحة وتجربة مهمتها الرئيسية بينما يراقب باحث أين يترددون أو يغادرون، ثم نجري معهم مقابلة: «ماذا توقعت أن تجد؟ وما الذي لم يكن واضحًا؟». نغيّر أولًا ما وجده أكثر المستخدمين غير واضح أو لا يطابق توقعاتهم (مثل محتوى غير واضح أو غياب خطوة تالية واضحة)، ثم نراجع معدل الارتداد مرة أخرى.'},
+{q:'Think as an Engineer – Investigate & Decide: A small online bookstore wants to know whether its website really works for customers. (1) Collect data from five classmates (one measurable number + one confusing thing each) in a table. (2) PV is high but conversion rate is very low – what might it mean, and which method tells you why? Name one customer the data may hide and a difficulty they may face. (3) Recommend two evaluation methods to use first, with two reasons, and the most useful indicator to track.|فكّر كمهندس: ابحث ثم قرر. متجر كتب إلكتروني صغير يريد معرفة هل يعمل موقعه فعلًا لصالح العملاء. (1) اجمع بيانات من خمسة زملاء (رقم واحد يمكن قياسه وشيء واحد مربك لكل منهم) في جدول. (2) إجمالي المشاهدات PV مرتفع لكن معدل التحويل منخفض جدًا: ماذا قد يعني ذلك، وأي طريقة تخبرك بالسبب؟ اذكر عميلًا قد تخفيه البيانات وصعوبة قد تواجهه. (3) أوصِ بطريقتي تقييم تستخدمهما أولًا مع سببين، وبأهم مؤشر تتابعه.',
+ a:'Guidance from the book: do not rely on the owner’s opinion – use both quantitative and qualitative methods. (1) Table of five classmates: a number (e.g. pages viewed) and one confusing thing each. (2) High PV with low CVR means people arrive but do not act – the numbers only show WHERE to look; a qualitative method (a short usability test or an interview) answers the exact question the numbers raised. A hidden customer: someone shopping only on a small phone screen or a first-time visitor, who may find buttons or navigation hard to use – something a raw PV count never shows. (3) Use web analytics (quantitative) and usability testing or interviews (qualitative); reasons come from your own table; a good indicator to track is CVR, because it shows whether visitors reach the goal.|توجيه الكتاب: لا نعتمد على رأي صاحب المتجر وحده، بل نستخدم الطرق الكمية والنوعية معًا. (1) جدول بخمسة زملاء: رقم واحد (مثل عدد الصفحات المشاهدة) وشيء مربك لكل منهم. (2) ارتفاع PV مع انخفاض CVR يعني أن الزوار يصلون لكنهم لا يكملون الإجراء؛ فالأرقام تشير فقط إلى أين ننظر، أما الطريقة النوعية (اختبار قابلية استخدام قصير أو مقابلة) فتجيب عن السؤال الذي أثارته الأرقام. عميل قد تخفيه البيانات: من يتسوق على شاشة هاتف صغيرة أو زائر لأول مرة، وقد يجد الأزرار أو التنقل صعبًا، وهذا لا يظهر في عدد PV الخام. (3) نستخدم تحليلات الويب (كمي) واختبار قابلية الاستخدام أو المقابلات (نوعي)، والأسباب تُستمد من جدولك، ومن المؤشرات المفيدة CVR لأنه يبين هل يصل الزوار إلى الهدف.'}];
+
+
+/* ---------- all essay / written questions of both files ---------- */
+const I=(q,a)=>({q,a});
+const ESS=[
+I('Lesson main question: How can a website be evaluated, and why is it useful to combine numbers with users’ voices?|السؤال الرئيسي: كيف يمكن تقييم موقع إلكتروني، ولماذا من المفيد الجمع بين الأرقام وآراء المستخدمين؟','Quantitative evaluation uses numerical data — web analytics indicators such as PV (how many views), bounce rate (how many leave after the first page) and CVR (how many reach a target action) — to show how much a site is used. Qualitative evaluation explores the reasons behind users’ behavior through usability testing, interviews and heuristic evaluation, in which experts check the UI against rules of thumb. Numbers reveal what is happening but not why; users’ voices and expert checks reveal the causes. Combining both — the “how much” and the “why” — gives the most accurate evaluation and the clearest path to improvement.|يركز التقييم الكمي على قياس السلوك والنتائج بالأرقام مثل إجمالي المشاهدات ومعدل التحويل، مع تعريف كل مقياس وطريقة حسابه. ويساعد التقييم النوعي على فهم تجربة المستخدم والأسباب المحتملة من خلال اختبار قابلية الاستخدام والمقابلات. كما يراجع الخبراء الواجهة وفق قواعد إرشادية في التقييم الإرشادي. لا يفسر المؤشر الكمي السبب وحده، ولا تمثل الملاحظة النوعية جميع المستخدمين بالضرورة؛ لذلك قد تجمع الدراسة الواحدة بين الأدلة النوعية والكمية.'),
+ES[0],
+I('Pause & Think 1: Would counting visits tell you why people leave a page? Which method would?|توقف وفكر ١: هل يخبرك عدّ الزيارات لماذا يغادر الناس الصفحة؟ أي طريقة تخبرك بذلك؟','No. Counting visits gives numbers (how much) but not the reason. A qualitative method — usability testing or interviews — shows why people leave, because it uses users’ voices and behavior.|لا. عدّ الزيارات يعطي أرقامًا (كم) ولا يفسر السبب. أما الطرق النوعية — اختبار قابلية الاستخدام أو المقابلات — فتخبرنا لماذا يغادر الناس الصفحة، لأنها تعتمد على آراء المستخدمين وسلوكهم.'),
+I('Pause & Think 2: Match the question to the method: “how many?” vs “why?”|توقف وفكر ٢: طابق السؤال بالطريقة: «كم؟» مقابل «لماذا؟»','“How many?” → quantitative evaluation (numbers, web analytics). “Why?” → qualitative evaluation (users’ voices: usability tests, interviews).|«كم؟» ← التقييم الكمي (الأرقام وتحليلات الويب). «لماذا؟» ← التقييم النوعي (آراء المستخدمين: اختبارات الاستخدام والمقابلات).'),
+I('Pause & Think 3: Which of the four techniques (usability testing, interviews, web analytics, A/B testing) rely on numbers, and which on people’s words?|توقف وفكر ٣: أي من التقنيات الأربع (اختبار قابلية الاستخدام، المقابلات، تحليلات الويب، اختبار A/B) تعتمد على الأرقام، وأيها يعتمد على كلام الناس؟','Numbers: web analytics and A/B testing (quantitative). People’s words and behavior: usability testing and interviews (qualitative).|الأرقام: تحليلات الويب واختبار A/B (كمي). كلام الناس وسلوكهم: اختبار قابلية الاستخدام والمقابلات (نوعي).'),
+I('Think as an Engineer – Step 1 · Collect data: Ask five classmates who have used an online bookstore to visit any online shop and, for each, record one number you could measure (e.g., how many pages they viewed) and one thing they said was confusing. Put the results in a small table.|فكّر كمهندس – الخطوة ١ · اجمع البيانات: اطلب من خمسة زملاء استخدموا متجر كتب إلكترونيًا من قبل زيارة أي متجر إلكتروني، وسجّل لكل منهم رقمًا واحدًا يمكن قياسه (مثل عدد الصفحات التي شاهدها) وشيئًا واحدًا قالوا إنه كان مربكًا. ضع النتائج في جدول صغير.','Sample answer (the results come from your own classmates): a table with five rows and three columns — student, one measurable number (e.g. pages viewed), one confusing thing (e.g. could not find the price or the search box).|إجابة مقترحة (النتائج تأتي من زملائك أنفسهم): جدول من خمسة صفوف وثلاثة أعمدة — الطالب، رقم واحد يمكن قياسه (مثل عدد الصفحات المشاهدة)، وشيء مربك واحد (مثل عدم العثور على السعر أو مربع البحث).'),
+I('Think as an Engineer – Step 2 · Analyze the signals: Suppose the bookstore’s PV is high but its conversion rate is very low. What might that mean — and which method would tell you why? Then name one customer the data may hide and one difficulty they might face that a raw PV count would never show.|فكّر كمهندس – الخطوة ٢ · حلل الإشارات: افترض أن إجمالي المشاهدات PV مرتفع لكن معدل التحويل منخفض جدًا. ماذا قد يعني ذلك، وأي طريقة تخبرك بالسبب؟ ثم اذكر عميلًا قد تخفيه البيانات وصعوبة قد يواجهها لا يظهرها عدد PV الخام.','A high PV with a low CVR means people arrive but do not act — the numbers only point to where to look. A qualitative method (a short usability test or an interview) tells why. A customer the data may hide: someone shopping only on a small phone screen, or a first-time visitor, who may find the buttons or navigation hard to use — something a raw PV count never shows.|ارتفاع PV مع انخفاض CVR يعني أن الزوار يصلون لكنهم لا يكملون الإجراء، فالأرقام تشير فقط إلى أين ننظر. وتخبرنا الطريقة النوعية (اختبار استخدام قصير أو مقابلة) بالسبب. عميل قد تخفيه البيانات: من يتسوق على شاشة هاتف صغيرة أو زائر لأول مرة، وقد يجد الأزرار أو التنقل صعبًا، وهذا لا يظهر في عدد PV الخام.'),
+I('Think as an Engineer – Step 3 · Decide: Recommend which two evaluation methods the bookstore should use first and give two reasons drawn from your table. In pairs, agree on the single most useful indicator to track. Give evidence for your answer. (Choose: rely on the owner’s opinion, or use both quantitative and qualitative methods.)|فكّر كمهندس – الخطوة ٣ · قرر: أوصِ بطريقتي التقييم اللتين ينبغي للمتجر استخدامهما أولًا، وقدّم سببين مستمدين من الجدول الذي أعددته في الخطوة ١. اتفقوا معًا على أهم مؤشر يُتابَع، وقدّم الدليل على إجابتك. (اختر: الاعتماد على رأي صاحب المتجر، أو استخدام الطرق الكمية والنوعية معًا.)','Not the owner’s opinion alone — use both quantitative and qualitative methods. First use web analytics (quantitative) to see how much the site is used, and a short usability test or interviews (qualitative) to find why. Reasons come from your own table (the numbers you measured and the confusing things your classmates mentioned). A good indicator to track is CVR, since it shows whether visitors reach the goal.|لا نعتمد على رأي صاحب المتجر وحده، بل نستخدم الطرق الكمية والنوعية معًا. نبدأ بتحليلات الويب (كمي) لمعرفة مقدار استخدام الموقع، وباختبار استخدام قصير أو مقابلات (نوعي) لمعرفة السبب. والسببان يُستمدان من جدولك (الأرقام التي قستها والأمور المربكة التي ذكرها زملاؤك). ومن المؤشرات المفيدة CVR لأنه يبين هل يصل الزوار إلى الهدف.'),
+ES[1],ES[2],ES[3]];
+ES[0].q=ES[0].q;
+const cv=(arr,pre)=>arr.map(q=>({q:(pre?pre(q):q.q.join('|')),a:q.o[q.a[0]].join('|'),s:1}));
+const wbq=q=>q.q[0]+' [Word bank: '+WBK.map(x=>sp(x)[0]).join(' – ')+']|'+q.q[1]+' [الاختيارات: '+WBK.map(x=>sp(x)[1]).join(' – ')+']';
+const ESG=[
+{g:'Essay & open questions (both files)|الأسئلة المقالية والمفتوحة (الملفان)',it:ESS},
+{g:'State the term or concept (Arabic file – Winner Q4)|اذكر المصطلح أو المفهوم العلمي (الملف العربي – السؤال الرابع)',it:cv(df)},
+{g:'Short answers (textbook Q2 / English “Try 1”)|أجب عن الأسئلة التالية (تمرين الكتاب ٢ / Try 1)',it:cv(tb.slice(2,6))},
+{g:'Complete with the word bank (Arabic file – Winner Q3)|أكمل من بين القوسين (الملف العربي – السؤال الثالث)',it:cv(wb,wbq)},
+{g:'Complete the dots (Arabic file – Winner Q5)|أكمل مكان النقط (الملف العربي – السؤال الخامس)',it:cv(fl)},
+{g:'Read the passage and fill the blanks (textbook Q7 / English Exercise 2)|اقرأ الفقرة واملأ الفراغات (تمرين الكتاب ٧ / Exercise 2)',it:cv(tb.slice(11,16))}];
+const nEss=ESG.reduce((n,g)=>n+g.it.length,0);
+
+/* ---------- quiz engine ---------- */
+const LE=['A','B','C','D','E','F'],LA=['أ','ب','ج','د','هـ','و'];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function runQuiz(list,title,back,backLbl){
+ let i=0,sc=0,wrong=[];
+ function draw(){
+  if(i>=list.length)return end();
+  const q=list[i],multi=q.t==='ms',tfq=q.o.length===2&&q.o[0][0]==='True';
+  go(`<div class="top"><button class="btn sm" id="bk">⬅ Back | رجوع</button><span class="prog">${i+1} / ${list.length}</span></div><div class="bar"><i style="width:${i/list.length*100}%"></i></div><h3>${sp(title)[0]} <br><span class="ar" style="border:0;padding:0">${sp(title)[1]}</span></h3>
+  <div class="card"><div class="en qq">${q.q[0]}</div><div class="ar qq" dir="rtl">${q.q[1]}</div>${multi?'<div class="hint">Choose ALL correct answers | اختر كل الإجابات الصحيحة</div>':''}</div><div id="opts"></div><div id="fb"></div><div id="nx"></div>`);
+  document.getElementById('bk').onclick=()=>back();
+  const box=document.getElementById('opts'),btns=[];let done=false,chosen=new Set();
+  q.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`${tfq?'':`<b>${LE[k]} / ${LA[k]}</b>`}<span class="en" style="display:inline">${o[0]}</span><div class="ar" dir="rtl">${o[1]}</div>`;
+   b.onclick=()=>{if(done)return;if(multi){chosen.has(k)?chosen.delete(k):chosen.add(k);b.classList.toggle('on')}else finish([k])};
+   box.appendChild(b);btns.push(b)});
+  if(multi){const c=document.createElement('button');c.className='btn o';c.innerHTML='Check answer | تحقق من الإجابة';c.onclick=()=>{if(!done&&chosen.size)finish([...chosen]);c.remove()};document.getElementById('nx').before(c)}
+  function finish(sel){done=true;const ok=sel.length===q.a.length&&sel.every(x=>q.a.includes(x));
+   btns.forEach((b,k)=>{b.classList.remove('on');if(q.a.includes(k))b.classList.add(ok||sel.includes(k)?'ok':'miss');else if(sel.includes(k))b.classList.add('no')});
+   const fb=document.getElementById('fb');
+   if(ok){sc++;fxGood();fb.innerHTML='<div class="fb ok">🎉 Correct! Great job | إجابة صحيحة! أحسنت 👏</div>'}
+   else{wrong.push(q);fxBad();fb.innerHTML='<div class="fb no">😢 Not correct – the right answer is shown in green | إجابة خاطئة – الإجابة الصحيحة باللون الأخضر</div>'}
+   const n=document.getElementById('nx');n.innerHTML=`<button class="btn g">${i+1<list.length?'Next | التالي ➡':'See result | عرض النتيجة 🏁'}</button>`;n.firstChild.onclick=()=>{i++;draw()};n.scrollIntoView({behavior:'smooth',block:'center'})}
+ }
+ function end(){const pc=Math.round(sc/list.length*100);
+  const m=pc>=90?['🏆','Excellent! | ممتاز!']:pc>=75?['🌟','Very good! | جيد جدًا!']:pc>=50?['🙂','Good – review and try again | جيد – راجع وحاول مرة أخرى']:['💪','Keep trying – you can do it! | واصل المحاولة – يمكنك ذلك!'];
+  if(pc>=50)confetti(['🎉','⭐','🏆'],30),sGood();
+  go(`<div class="card"><div class="big">${m[0]}</div><h1>${NAME}</h1><div class="score">${sc} / ${list.length} (${pc}%)</div><h2 style="text-align:center">${sp(m[1])[0]} — ${sp(m[1])[1]}</h2>
+  ${wrong.length?`<h3>Review | مراجعة (${wrong.length})</h3>`+wrong.map(q=>`<details><summary>${q.q[0]}</summary><div class="ar" dir="rtl">${q.q[1]}</div><b>✔ ${q.a.map(k=>q.o[k][0]+' / '+q.o[k][1]).join(' + ')}</b></details>`).join(''):''}</div>
+  <div class="grid"><button class="btn o" id="rt">🔁 Try again | أعد المحاولة</button><button class="btn" id="bk2">${backLbl||'⬅ Back | رجوع'}</button></div>`);
+  document.getElementById('rt').onclick=()=>runQuiz(title.startsWith('Exam')?shuffle(list):list,title,back,backLbl);document.getElementById('bk2').onclick=back}
+ draw()}
+
+/* ---------- screens ---------- */
+function welcome(){go(`<div class="card" style="text-align:center"><div class="big">📊</div><h1>Lesson 4-3: Methods for Evaluating Websites<br><span style="color:#0a5c3a">الدرس (٣): طُرق تقييم المواقع الإلكترونية</span></h1>
+<p>Unit 4 – 2nd Year Baccalaureate | الوحدة الرابعة – الصف الثاني بكالوريا</p>
+<h3>Enter your name to start | اكتب اسمك للبدء</h3><input type="text" id="nm" placeholder="Your name | اسمك" maxlength="40"><p id="er" style="color:#c9184a;font-weight:700"></p><button class="btn g" id="go">Start | ابدأ 🚀</button></div>`);
+ const f=()=>{const v=document.getElementById('nm').value.trim();if(!v){document.getElementById('er').textContent='Please enter your name first | من فضلك اكتب اسمك أولًا';return}NAME=v;document.getElementById('who').textContent='👤 '+v;sGood();home()};
+ document.getElementById('go').onclick=f;document.getElementById('nm').onkeydown=e=>{if(e.key==='Enter')f()}}
+
+function home(){go(`<h1>Hello ${NAME}! 👋<br><span style="color:#0a5c3a">أهلًا ${NAME}!</span></h1><p class="en" style="text-align:center">Choose what you want to do | اختر ما تريد</p>
+<div class="grid">
+<button class="btn" onclick="openPart(1)">📘 Part 1<small>Qualitative & Quantitative Evaluation<br>التقييم النوعي والكمي</small></button>
+<button class="btn" onclick="openPart(2)">📗 Part 2<small>Major Indicators in Web Analytics<br>المؤشرات الرئيسية في تحليلات الويب</small></button>
+<button class="btn" onclick="openPart(3)">📙 Part 3<small>Heuristic Evaluation & Combining Methods<br>التقييم الإرشادي والجمع بين الطرق</small></button>
+<button class="btn o" onclick="qMenu()">❓ Lesson Questions<small>All the questions of the files, translated<br>كل أسئلة الملفين مترجمة</small></button>
+<button class="btn r" onclick="exam()">📝 Exam<small>All questions of both files in one exam (${ALL.length})<br>اختبار واحد بكل أسئلة الملفين</small></button>
+<button class="btn p" onclick="essays()">✍️ Essay Questions<small>الأسئلة المقالية</small></button></div>`)}
+
+const back=()=>home();
+function nav(next){return `<div class="grid" style="margin-top:20px">${next}<button class="btn n" onclick="home()">🏠 Home | الرئيسية</button></div>`}
+
+function openPart(n){
+ const c={1:p1,2:p2,3:p3}[n]();
+ go(`<h1>${sp(PARTS[n].t)[0]}<br><span style="color:#0a5c3a">${sp(PARTS[n].t)[1]}</span></h1>${c}
+ ${nav(`<button class="btn o" onclick="startPart(${n})">🎯 10 Questions | ١٠ أسئلة</button>${n<3?`<button class="btn" onclick="openPart(${n+1})">Next part | الجزء التالي ➡</button>`:''}`)}`)}
+function startPart(n){runQuiz(PARTS[n].q,PARTS[n].t,()=>openPart(n),'⬅ Back to the lesson | العودة للدرس')}
+
+function p1(){return `
+${BOX('kf','🌟 Lesson map & Key Fact | خريطة الدرس والفكرة الأساسية',B('Websites are evaluated <b>qualitatively</b> (WHY — usability tests, interviews, heuristic checks) and <b>quantitatively</b> (HOW MUCH — web analytics: PV, bounce rate, CVR); combining both gives the clearest picture.','تُقيَّم المواقع <b>نوعيًا</b> (لماذا؟ ← اختبارات قابلية الاستخدام، المقابلات، التقييم الإرشادي) و<b>كميًا</b> (كم؟ ← تحليلات الويب: PV، معدل الارتداد، CVR)، والجمع بين الاثنين يعطي أوضح صورة.'))}
+${BOX('gq','🎯 Learning objectives | أهداف التعلم',B('<ul><li>Distinguish qualitative from quantitative evaluation, and explain the major indicators used in web analytics.</li><li>Explain how heuristic evaluation works, and why combining both approaches gives a clearer picture of a website.</li></ul>','<ul><li>ميّز بين التقييم النوعي والكمي واختر الطريقة المناسبة لسؤال محدد.</li><li>فسّر مؤشرات الويب مثل PV وCVR مع مراعاة حدود كل مؤشر.</li><li>استخدم التقييم الإرشادي لتحديد مشكلة في واجهة المستخدم.</li><li>اجمع بين أكثر من نوع من الأدلة لتبرير توصية بتحسين موقع إلكتروني.</li></ul>'))}
+${BOX('gq','❓ Guiding question | السؤال الرئيسي',B('How can a website be evaluated, and why is it useful to combine numbers with users’ voices?','كيف يمكن تقييم موقع إلكتروني، ولماذا من المفيد الجمع بين الأرقام وآراء المستخدمين؟'))}
+<div class="card">${B('How do you know whether a website works well for its users? You can watch real users try it and ask what confuses them — that is <b>qualitative evaluation</b>. Or you can count how many people visit, how long they stay, and how many buy — that is <b>quantitative evaluation</b>. Numbers tell you <i>how much</i> is happening; users’ voices tell you <i>why</i>. The best teams use both, together with expert checks.','بعد تخطيط الموقع من منظور المستخدم نحتاج إلى أدلة لمعرفة ما إذا كان التصميم يعمل فعلًا. لا نفترض أن التصميم ناجح لمجرد أننا صممناه جيدًا، بل نحتاج إلى أدلة وبيانات تثبت أن المستخدمين يستطيعون استخدام الموقع بسهولة. <b>مثال:</b> صممنا صفحة للتسجيل في نشاط رياضي، ونريد أن نعرف: هل يستطيع الطلاب التسجيل بسهولة أم يواجهون صعوبات؟ نستخدم طرق التقييم، وهناك طريقتان أساسيتان: نوعية ← لماذا؟ وكمية ← كم؟')}</div>
+<h2>1. Qualitative and Quantitative Evaluation | التقييم النوعي والكمي</h2>
+<div class="card">${B('(1) Methods for evaluation generally fall into two main categories: <b>qualitative evaluation</b> and <b>quantitative evaluation</b>. They are used in a wide range of applications — not only websites, but also apps, programs, services and products.','(١) تنقسم طرق التقييم عمومًا إلى فئتين رئيسيتين: <b>التقييم النوعي</b> و<b>التقييم الكمي</b>. وهما ليستا خاصتين بالمواقع فقط، بل يمكن استخدامهما في تقييم التطبيقات والبرامج والخدمات والمنتجات.')}
+${TBL(['Evaluation method|طريقة التقييم','Description (purpose)|الوصف (الغرض)','Specific techniques|تقنيات محددة'],[
+['Qualitative evaluation|التقييم النوعي','Explore in depth the “reasons” behind users’ psychology and behavior, and evaluate qualitative aspects that cannot be expressed in numbers (understand the experience, reasons for behavior and problems through observation, interviews, etc.).|فهم تجربة المستخدم وأسباب السلوك والمشكلات من خلال الملاحظة والمقابلات وغيرها.','<b>Usability testing:</b> observe actual operations to identify points that are hard to use.<br><b>Interviews:</b> hear users’ direct voices to understand their needs and dissatisfactions.|<b>اختبار قابلية الاستخدام:</b> مراقبة العمليات الفعلية لتحديد النقاط التي يصعب استخدامها.<br><b>المقابلات:</b> الاستماع إلى آراء المستخدمين المباشرة لفهم احتياجاتهم واستيائهم.'],
+['Quantitative evaluation|التقييم الكمي','Use numerical data such as access counts and time, and evaluate the current state objectively and statistically.|قياس السلوك والنتائج باستخدام بيانات عددية ومقاييس محددة بوضوح.','<b>Web analytics:</b> analyze metrics such as PV count and time spent (we know what is happening through numbers).<br><b>A/B testing:</b> compare two options of the same thing to verify which leads to better results.|<b>تحليلات الويب:</b> تحليل مؤشرات مثل عدد PV والوقت المستغرق (نعرف بالأرقام ماذا يحدث).<br><b>اختبار A/B:</b> مقارنة خيارين من نفس الشيء لمعرفة أيهما أفضل في تحقيق الهدف.']])}
+${B('(2) Qualitative evaluation is suited to exploring the cause of “why is it hard to use,” while quantitative evaluation is suited to grasping the overall trend of “how much is it being used.” By combining both, more accurate evaluation is possible.','(٢) تُستخدم الطرق النوعية لفهم تجربة المستخدم وأسباب السلوك، وتُستخدم الطرق الكمية لقياس السلوك والنتائج بالأرقام، وقد تجمع الدراسة الواحدة بين النوعين.')}</div>
+${BOX('ex','🔍 Qualitative vs quantitative information – examples | أمثلة على المعلومات النوعية والكمية',B('<b>Qualitative:</b> watch users and ask them after using the site: “Was registering easy? What annoyed you? What was unclear?” — this information helps us understand problems, reasons and experience.<br><b>Quantitative:</b> we do not ask for an opinion, we look at numbers. Example: number of site visitors = 100, registration page views = 80, completed registration = 50, bounce rate = 30%. Numbers help describe <i>what happens</i>; qualitative methods help understand the experience and possible reasons.','<b>معلومات نوعية:</b> يمكن مراقبة المستخدمين وسؤالهم عن تجربتهم بعد الاستخدام: هل وجدت التسجيل سهلًا؟ ما الشيء الذي أزعجك؟ ما الذي كان غير واضح؟ — وهذه المعلومات تساعدنا على فهم المشكلات والأسباب والتجربة.<br><b>معلومات كمية:</b> لا نسأل المستخدم عن رأيه، بل ننظر إلى الأرقام. مثلًا: عدد زوار الموقع = 100، وعدد مرات مشاهدة صفحة التسجيل = 80، وعدد من أكملوا التسجيل = 50، ومعدل الارتداد = 30%. تساعد الأرقام على وصف ما يحدث، وتساعد الطرق النوعية على فهم التجربة والأسباب المحتملة.'))}
+${BOX('kt','🔑 Key terms | مصطلحات أساسية',B('<b>Qualitative evaluation</b> — the “why” from users’ voices and behavior. <b>Quantitative evaluation</b> — the “how much” from numerical data. Qualitative watches users; quantitative reads numbers.','<b>التقييم النوعي:</b> يستخدم الملاحظة والمقابلات والأدلة الوصفية لفهم تجربة المستخدم والأسباب المحتملة. <b>التقييم الكمي:</b> يستخدم البيانات العددية والمقاييس المحددة لقياس السلوك والنتائج. النوعي يهتم بـ «لماذا؟ وكيف؟» والكمي يهتم بـ «كم؟».'))}
+${BOX('pt','💡 Pause & Think | توقف وفكر',B('Would counting visits tell you <i>why</i> people leave a page? Which method would? (Answer: qualitative — usability tests or interviews.)','هل يخبرك عدّ الزيارات لماذا يغادر الناس الصفحة؟ أي طريقة تخبرك بذلك؟ (الإجابة: الطريقة النوعية – اختبار الاستخدام أو المقابلات.)'))}`}
+
+function p2(){return `
+<h2>2. Major Indicators in Web Analytics | المؤشرات الرئيسية في تحليلات الويب</h2>
+<div class="card">${B('(1) <b>Web analytics</b> is a technique for analyzing how a website is accessed using numerical values; it is the central method of quantitative evaluation for websites.','(١) <b>تحليلات الويب:</b> جمع وقياس وتحليل بيانات استخدام الموقع لفهم الوصول والتفاعل والنتائج. وهي إحدى أدوات التقييم الكمي، وتختلف أسماء المقاييس وطرق حسابها باختلاف الأداة وإعداداتها.')}</div>
+${BOX('ex','📌 What do we learn from web analytics? | ماذا نعرف من تحليلات الويب؟',B('We collect numbers about how people use the site, then analyze them to learn about:<ul><li><b>Reach:</b> how many people arrived at the site?</li><li><b>Interaction:</b> what did visitors do inside the site?</li><li><b>Results:</b> did the site achieve the desired goal, such as registering or buying?</li></ul>Web analytics is quantitative because it depends on numbers and data: number of visits, page views, bounce rate, conversion rate.','المقصود بتحليلات الويب أننا نجمع بيانات وأرقامًا عن استخدام الناس للموقع، ثم نحلل هذه الأرقام لنعرف:<ul><li><b>الوصول:</b> كم شخصًا وصل إلى الموقع؟</li><li><b>التفاعل:</b> ماذا فعل الزوار داخل الموقع؟</li><li><b>النتائج:</b> هل حقق الموقع الهدف المطلوب، مثل التسجيل أو الشراء؟</li></ul>وتُعد تحليلات الويب تقييمًا كميًا لأنها تعتمد على الأرقام والبيانات: عدد الزيارات، عدد مشاهدات الصفحات، معدل الارتداد، معدل التحويل.')+B('<b>Important note:</b> metric names and calculation methods are not necessarily identical in all analytics tools; they differ by tool and settings.','<b>ملاحظة مهمة:</b> ليس من الضروري أن تكون أسماء المقاييس أو طريقة حسابها متطابقة في كل أدوات التحليل؛ فقد تختلف حسب الأداة وإعداداتها.'))}
+<div class="card"><h3>Common indicators | المؤشرات الشائعة</h3>${TBL(['Indicator|المؤشر','Meaning|المعنى','Description|الوصف'],[
+['<b>PV</b> (Page View)|<b>PV</b> مشاهدات الصفحة','The total number of times a page has been viewed.|هو إجمالي عدد مرات مشاهدة صفحة معينة.','A basic indicator that measures how widely the site is seen and how much exposure it gets. It counts views, including repeated views, not the number of people; one visitor can view a page many times.|يحسب إجمالي مرات المشاهدة، ويشمل المشاهدات المتكررة وليس عدد الأشخاص الزائرين. يمكن لزائر واحد أن يشاهد مرات عديدة.'],
+['<b>Bounce rate</b>|<b>معدل الارتداد</b>','The proportion of visits that ended after viewing only the first page.|مؤشر تختلف طريقة حسابه بين أدوات التحليلات، لذلك يجب الرجوع إلى تعريف الأداة المستخدمة.','Shows whether the page content matched the user’s expectations and whether further actions were prompted. It helps, with other indicators, to notice weak interaction, but does not explain the cause by itself.|يساعد مع مؤشرات أخرى على ملاحظة مدى ضعف تفاعل الزوار مع الموقع، لكنه لا يفسر السبب وحده.'],
+['<b>CVR</b> (Conversion rate)|<b>CVR</b> معدل التحويل','The proportion of visits that achieved a target action (purchase, registration, etc.).|نسبة المستخدمين أو الجلسات التي حققت هدفًا محددًا، مع تحديد المقام وطريقة الحساب.','A very important indicator that measures how much the site contributes to business results (profits); it helps measure achieving a specific goal such as registering, buying or subscribing.|مؤشر يساعد على قياس تحقيق هدف محدد، مثل التسجيل أو الشراء أو الاشتراك في خدمة، بحسب هدف الموقع.']])}</div>
+${BOX('ex','🧮 Numerical examples | أمثلة رقمية',B('<b>PV:</b> if one visitor views a page 4 times, PV = 4 (not 1 visitor).<br><b>Bounce rate:</b> 10 visitors entered and 5 left after viewing only one page ⇒ 5 ÷ 10 = <b>50%</b>.<br><b>CVR = (people who achieved the goal ÷ the total we calculate against) × 100.</b> Example: 200 visitors → 40 registered ⇒ <b>CVR = 20%</b>.<br><b>What does “specifying the denominator and calculation method” mean?</b> We must know the total number we compare with: all users? or all sessions? So the CVR is clear and correct.','<b>PV:</b> إذا شاهد زائر واحد الصفحة 4 مرات فإن PV = 4 (وليس زائرًا واحدًا).<br><b>معدل الارتداد:</b> زار الموقع 10 وغادره 5 بعد مشاهدة صفحة واحدة ⇒ 5 ÷ 10 = <b>50%</b>.<br><b>معدل التحويل CVR</b> هو نسبة من حققوا الهدف من إجمالي العدد الذي نحسب عليه. مثال: 200 زائر ← 40 سجلوا ⇒ <b>CVR = 20%</b>.<br><b>ما معنى «مع تحديد المقام وطريقة الحساب»؟</b> يعني أن نعرف العدد الكلي الذي سنحسب بالنسبة إليه: هل نحسبها من إجمالي المستخدمين؟ أم من إجمالي الجلسات؟ لذلك يجب تحديد طريقة الحساب حتى تكون نسبة CVR واضحة وصحيحة.'))}
+${BOX('kt','🔑 Key terms | مصطلحات أساسية',B('<b>PV</b> — total page views. <b>Bounce rate</b> — the share of visits that end after only one page. <b>CVR</b> — the share of visits that reach the target action. Analytics tracks visits, bounce and conversions.','<b>PV:</b> إجمالي مشاهدات الصفحة. <b>معدل الارتداد:</b> مؤشر للتفاعل يختلف تعريفه وطريقة حسابه بحسب أداة التحليل وإعداداتها، لذلك يجب تفسيره وفق تعريف الأداة المستخدمة. <b>CVR:</b> نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفًا، مع تحديد المقام وطريقة الحساب.'))}
+${BOX('pt','💡 Pause & Think | توقف وفكر',B('Match the question to the method: “how many?” vs “why?” — “How many?” = quantitative (numbers); “Why?” = qualitative (users’ voices).','طابق السؤال بالطريقة: «كم؟» مقابل «لماذا؟» — «كم؟» = كمي (أرقام)، «لماذا؟» = نوعي (آراء المستخدمين).'))}`}
+
+function p3(){return `
+<h2>3. Heuristic Evaluation | التقييم الإرشادي</h2>
+<div class="card">${B('(1) <b>Heuristic evaluation</b> is a method in which experts identify problems in a website’s UI (user interface) based on rules of thumb (heuristics). It is a form of qualitative evaluation, used along with usability testing and other methods to investigate the causes of usability problems.','(١) <b>التقييم الإرشادي (Heuristic Evaluation):</b> عبارة عن مراجعة يجريها خبراء لواجهة المستخدم (UI) لاكتشاف ما بها من مشكلات، استنادًا إلى قواعد مبادئ إرشادية عملية (heuristics). وهذه المراجعة هي شكل من أشكال التقييم النوعي، لأنه لا يعتمد أساسًا على الأرقام، بل يحاول معرفة ما المشكلة؟ وتُستخدم إلى جانب اختبار قابلية الاستخدام وطرق أخرى لبحث أسباب مشكلات قابلية الاستخدام. لذلك: التقييم الإرشادي ← تقييم نوعي ← يقوم به خبراء ← يعتمد على مبادئ إرشادية.')}
+${B('(2) Major evaluation perspectives (three heuristic rules the expert uses when examining the site):','(٢) هذه ثلاث قواعد إرشادية (Heuristics) يستخدمها الخبير عند فحص الموقع:')}
+<div class="grid">
+<div class="box ex">${B('① <b>Consistency</b> — whether the design and operations are unified across the site.','① <b>الاتساق:</b> ما إذا كان التصميم وطريقة العمل متشابهين وموحدين في جميع أجزاء الموقع.')}</div>
+<div class="box ex">${B('② <b>Error prevention</b> — whether the design makes it hard for users to make mistakes. Example: in an age form, the site can prevent entering letters instead of numbers.','② <b>منع الأخطاء:</b> ما إذا كان التصميم يجعل من الصعب على المستخدمين ارتكاب الأخطاء. مثال: في نموذج إدخال العمر، يمكن للموقع أن يمنع إدخال حروف بدلًا من الأرقام.')}</div>
+<div class="box ex">${B('③ <b>Visibility of system status</b> — whether system status is clearly indicated to users (e.g., processing indicators, input error messages). The site must clearly tell the user what is happening now, e.g. input error messages or a file-upload indicator.','③ <b>وضوح حالة النظام:</b> ما إذا كانت حالة النظام موضحة بوضوح للمستخدمين، يعني أن الموقع يجب أن يخبر المستخدم بوضوح بما يحدث الآن، مثل: رسائل أخطاء الإدخال – ظهور مؤشر تحميل ملف.')}</div></div></div>
+${BOX('kf','📌 Main idea | الفكرة الرئيسية',B('To evaluate a website well, combine “how much” (quantitative data: PV, bounce rate, CVR) and “why” (qualitative methods: usability tests, interviews, heuristic evaluation). Numbers reveal what is happening, and users reveal the reasons. Expert review helps discover problems that may not appear in the numbers.','لتقييم موقع إلكتروني جيدًا، اجمع بين «كم» الخاصة بالبيانات الكمية (PV، معدل الارتداد، CVR) و«لماذا» الخاصة بالطرق النوعية (اختبارات قابلية الاستخدام، المقابلات، التقييم الإرشادي). فالأرقام تكشف ما يحدث، والمستخدمون يكشفون الأسباب. ومراجعة الخبراء تساعد على اكتشاف مشكلات قد لا تظهر في الأرقام.'))}
+${BOX('ex','🧩 Worked example | مثال محلول',B('Mark each statement with ✓ or ×: (A) Qualitative evaluation uses numerical data to evaluate quantitatively ➜ <b>×</b>. (B) PV shows the number of times a page has been viewed ➜ <b>✓</b>. (C) The bounce rate shows the proportion of visits that achieved a target action ➜ <b>×</b> (that is the conversion rate; bounce rate = left after only the first page). (D) Heuristic evaluation: experts identify UI problems based on rules of thumb ➜ <b>✓</b>.<br>Match: number of times a page has been viewed = <b>PV</b>; left after only the first page = <b>Bounce rate</b>; achieved a target action = <b>Conversion rate</b>.','ضع علامة (✓) أمام كل عبارة صحيحة أو (×) إذا كانت خاطئة: (أ) التقييم النوعي طريقة تستخدم بيانات عددية للتقييم كميًا ➜ <b>×</b>. (ب) PV مؤشر يوضح عدد مرات مشاهدة صفحة ما ➜ <b>✓</b>. (ج) معدل الارتداد يوضح نسبة المستخدمين الذين حققوا إجراءً مستهدفًا ➜ <b>×</b> (هذا معدل التحويل). (د) التقييم الإرشادي طريقة يحدد فيها الخبراء مشكلات واجهة المستخدم استنادًا إلى قواعد عملية ➜ <b>✓</b>.<br>طابق: عدد مرات مشاهدة صفحة = <b>PV</b>؛ غادروا بعد الصفحة الأولى فقط = <b>معدل الارتداد</b>؛ حققوا إجراءً مستهدفًا = <b>معدل التحويل</b>.'))}
+${BOX('gq','❓ Lesson Question — Answered | إجابة السؤال الرئيسي',B('Quantitative evaluation uses numerical data — web analytics indicators such as PV (how many views), bounce rate (how many leave after the first page) and CVR (how many reach a target action) — to show how much a site is used. Qualitative evaluation explores the reasons behind users’ behavior through usability testing, interviews and heuristic evaluation (experts check the UI against rules of thumb). Numbers reveal what is happening but not why. Combining both — the “how much” and the “why” — gives the most accurate evaluation and the clearest path to improvement.','كيف نقيم موقعًا؟ ① يركز التقييم الكمي على قياس السلوك والنتائج بالأرقام مثل إجمالي المشاهدات ومعدل التحويل، مع تعريف كل مقياس وطريقة حسابه. ② ويساعد التقييم النوعي على فهم تجربة المستخدم والأسباب المحتملة من خلال اختبار قابلية الاستخدام والمقابلات. ③ كما يراجع الخبراء الواجهة وفق قواعد إرشادية في التقييم الإرشادي. لا يفسر المؤشر الكمي السبب وحده، ولا تمثل الملاحظة النوعية جميع المستخدمين بالضرورة؛ لذلك قد تجمع الدراسة الواحدة بين الأدلة النوعية والكمية.'))}
+${BOX('kf','⭐ Key takeaway | الخلاصة',B('Quantitative (PV, bounce rate, CVR) shows <b>how much</b>; qualitative (usability tests, interviews, heuristic checks) shows <b>why</b>. Combine both to evaluate a site clearly.','التقييم الكمي: يقول <b>ماذا يحدث؟ وكم يحدث؟</b> والتقييم النوعي: يقول <b>لماذا يحدث؟ وكيف كانت تجربة المستخدم؟</b> ومراجعة الخبراء تساعد على اكتشاف مشكلات قد لا تظهر في الأرقام. لذلك الجمع بين الأدلة الكمية والنوعية ومراجعة الخبراء هو الأسلوب الأكثر فائدة لفهم أداء الموقع وتجربة مستخدميه.'))}
+${BOX('pt','💡 Pause & Think | توقف وفكر',B('Which of the four above rely on numbers, and which on people’s words? (Numbers: web analytics, A/B testing. Words/expert review: usability tests, interviews, heuristic evaluation.)','أي من الطرق السابقة يعتمد على الأرقام وأيها يعتمد على كلام الناس؟ (الأرقام: تحليلات الويب واختبار A/B. الكلام ومراجعة الخبراء: اختبار الاستخدام والمقابلات والتقييم الإرشادي.)'))}`}
+
+function qMenu(){go(`<h1>❓ Lesson Questions<br><span style="color:#0a5c3a">أسئلة الدرس</span></h1>
+<div class="grid">
+<button class="btn o" id="qa">📕 Questions of the Arabic file<small>translated to English with the same options<br>أسئلة الملف العربي مترجمة للإنجليزية بنفس الاختيارات</small></button>
+<button class="btn p" id="qe">📘 Questions of the English file<small>translated to Arabic with the same options<br>أسئلة الملف الإنجليزي مترجمة للعربية بنفس الاختيارات</small></button></div>${nav('')}`);
+ document.getElementById('qa').onclick=()=>runQuiz(ALL.filter(q=>q.s!=='E'),'Arabic-file questions (EN + AR)|أسئلة الملف العربي (إنجليزي + عربي)',qMenu,'⬅ Back | رجوع');
+ document.getElementById('qe').onclick=()=>runQuiz(ALL.filter(q=>q.s==='B'),'English-file questions (EN + AR)|أسئلة الملف الإنجليزي (إنجليزي + عربي)',qMenu,'⬅ Back | رجوع')}
+function exam(){runQuiz(shuffle(ALL),'Exam: all questions of both files|الاختبار: كل أسئلة الملفين',home,'🏠 Home | الرئيسية')}
+function essays(){go(`<h1>✍️ Essay Questions (${nEss})<br><span style="color:#0a5c3a">الأسئلة المقالية (${nEss})</span></h1>${ESG.map((g,gi)=>`<h2>${sp(g.g)[0]}<br><span class="ar" style="border:0;padding:0;font-size:24px">${sp(g.g)[1]}</span></h2>${g.it.map((e,i)=>`<div class="card"><h3>${gi+1}.${i+1}</h3>${P(e.q)}${e.s?'<input type="text" placeholder="Your answer | إجابتك">':'<textarea placeholder="Write your answer here | اكتب إجابتك هنا"></textarea>'}<button class="btn g" style="margin-top:12px" data-id="${gi}_${i}">✅ Model Answer | الإجابة النموذجية</button><div class="box kf" id="ma${gi}_${i}" style="display:none"><h3>✅ Model Answer | الإجابة النموذجية</h3>${P(e.a)}</div></div>`).join('')}`).join('')}${nav('<button class="btn g" onclick="models()">✅ All Model Answers | كل الإجابات النموذجية</button>')}`);
+ document.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{const d=document.getElementById('ma'+b.dataset.id),open=d.style.display==='none';d.style.display=open?'block':'none';if(open){sGood();d.scrollIntoView({behavior:'smooth',block:'nearest'})}})}
+function models(){go(`<h1>✅ Model Answers<br><span style="color:#0a5c3a">الإجابة النموذجية</span></h1>
+<div class="card">${B('Answers are taken from the lesson text of the two files (“Lesson Question – Answered” / “إجابة السؤال الرئيسي” and the lesson explanation). Where the book leaves the answer open, it is marked “sample answer”.','الإجابات مأخوذة من نص الدرس في الملفين («إجابة السؤال الرئيسي» وشرح الدرس). وحيث يترك الكتاب الإجابة مفتوحة تُكتب «إجابة مقترحة».')}</div>
+${ESG.map((g,gi)=>`<details ${gi==0?'open':''}><summary>${sp(g.g)[0]}<br>${sp(g.g)[1]}</summary>${g.it.map((e,i)=>`<div class="card"><b>${gi+1}.${i+1}</b>${P(e.q)}<hr>${P(e.a)}</div>`).join('')}</details>`).join('')}
+${nav('')}`)}
+
+welcome();
+</script>
+</body>
+</html>
